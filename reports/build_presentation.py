@@ -169,8 +169,8 @@ slide = new_slide("The app")
 slide.shapes.add_picture(str(FIG / "app_screenshot.png"), Inches(0.4), Inches(1.3), Inches(7.2), Inches(4.6))
 bullets(slide, [
     "Enter the day-one facts. The app returns a full-year chance and Low, Medium, or High.",
-    "Those bands are the lower, middle, and upper third of 2024 scores. The lines sit near 14% and 20%.",
-    "A typical driver scores about 15%, Medium.",
+    "Those bands are the lower, middle, and upper third of 2022–2023 full-year scores. The lines sit near 14.2% and 20.0%.",
+    "A typical driver scores about 14.4%, Medium.",
     "angekonan715-predictnextclaim-appapp-vz9rsh.streamlit.app",
 ], 7.8, 1.45, 5.1, 5.0, size=16)
 

@@ -892,7 +892,7 @@ with st.container(key="deck"):
                 </article>
                 <article class="panel">
                   <h3>Risk groups</h3>
-                  <p>Low, Medium, and High are the lower, middle, and upper third of full-year scores on the 2024 policies.</p>
+                  <p>Low, Medium, and High are the lower, middle, and upper third of 2022–2023 full-year scores.</p>
                 </article>
               </div>
             </div>

@@ -142,9 +142,9 @@ Other columns can still carry a social pattern. Past claims and payment schedule
 
 ## 10. The app
 
-The Streamlit app asks for the day-one facts and returns a full-year probability and a Low, Medium, or High label. Low is the lower third of full-year scores on the 2024 policies, Medium the middle third, and High the upper third. The cutoffs are about 14.1% and 19.6%.
+The Streamlit app asks for the day-one facts and returns a full-year probability and a Low, Medium, or High label. Low, Medium, and High are the lower, middle, and upper third of 2022–2023 full-year scores. The cutoffs are about 14.2% and 20.0%.
 
-A sample driver (age 47, 20 years licensed, a 24-year-old Renault worth 25,000, combined cover) scores about 15.3%, Medium. The same inputs at age 16 score about 17.1%, still Medium. Age 16 is allowed on the form. It is not in the training file.
+A sample driver (age 47, 20 years licensed, a 24-year-old Renault worth 25,000, combined cover) scores about 14.4%, Medium. The same inputs at age 16 score about 17.1%, still Medium. Age 16 is allowed on the form. It is not in the training file.
 
 The last thing on the page is the gain chart: time on cover, then coverage, then vehicle value.
 

@@ -53,7 +53,7 @@ The models learned from 2022 and 2023, then were tested on 2024. A higher AUC me
 | XGBoost | 0.683 | 0.366 | 0.003 |
 | **LightGBM** | **0.692** | **0.384** | **0.003** |
 
-LightGBM is the saved model. It adds hundreds of small trees, and each new tree corrects the policies the earlier trees got wrong. About half of its splits use time on cover. The app fixes that at one full year. After that, coverage, vehicle value, and vehicle age move the score the most. On policies that ran the whole year, the AUC is 0.633 (95% interval 0.628 to 0.637).
+LightGBM is the saved model. It adds hundreds of small trees, and each new tree corrects the policies the earlier trees got wrong. About half of its splits use time on cover. The app fixes that at one full year. After that, coverage, vehicle value, and vehicle age move the score the most. On policies that ran the whole year, the AUC is 0.633 (95% interval 0.628 to 0.637). Low, Medium, and High are the lower, middle, and upper third of 2022–2023 full-year scores, near 14.2% and 20.0%.
 
 The claim rate itself is highest for younger drivers, newer cars, more expensive cars, broader cover, and a poor past-claims record. Details, the calibration and lift charts, and the fairness check are in [`reports/final_report.md`](reports/final_report.md). A one-page version is [`reports/executive_summary.md`](reports/executive_summary.md). Slides are [`reports/presentation.pptx`](reports/presentation.pptx).
 
@@ -87,7 +87,8 @@ predictNextClaim/
 │   ├── train.py          # fits and saves models
 │   ├── evaluate.py       # Gini, lift, calibration helpers
 │   ├── predict.py        # loads the model, returns a probability
-│   └── extra_checks.py   # exposure-only AUC, full-year AUC, bootstrap interval
+│   ├── extra_checks.py   # exposure-only AUC, full-year AUC, bootstrap interval
+│   └── update_tiers.py   # resets risk-tier cutoffs from 2022–2023 scores
 ├── models/               # saved model (claim_model.joblib)
 ├── app/
 │   └── app.py            # Streamlit UI

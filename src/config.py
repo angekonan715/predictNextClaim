@@ -58,6 +58,6 @@ TEST_YEARS = [2024]
 RANDOM_STATE = 42
 
 # --- App -----------------------------------------------------------------
-# Full-year LightGBM probabilities on the 2024 test, split into thirds.
+# Full-year LightGBM probabilities on 2022–2023, split into thirds.
 # Low is the lower third, Medium the middle third, High the upper third.
-RISK_TIER_CUTOFFS = {"Low": 0.140, "Medium": 0.195}  # above Medium cutoff = High
+RISK_TIER_CUTOFFS = {"Low": 0.142, "Medium": 0.200}  # above Medium cutoff = High

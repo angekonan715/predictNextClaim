@@ -222,13 +222,13 @@ def save_model(model, model_type: str, tier_cutoffs: dict):
     print(f"Saved {DISPLAY_NAMES[model_type]} to {config.MODEL_FILE}")
 
 
-def _tier_cutoffs(model_type: str, model, test: pd.DataFrame) -> dict:
+def _tier_cutoffs(model_type: str, model, train: pd.DataFrame) -> dict:
     """Low / Medium / High are the lower, middle, and upper third of next-year scores.
 
-    The app asks about a full year, so the cutoffs use exposure 1, not the
-    partial year stored on each test row.
+    The app asks about a full year, so the cutoffs use exposure 1 on the
+    2022–2023 training rows, not the partial year stored on each row.
     """
-    full_year = usable_rows(test)
+    full_year = usable_rows(train)
     full_year[config.EXPOSURE_COL] = 1.0
     probabilities = predict_frame(model_type, model, full_year)
     low, medium = np.quantile(probabilities, [1 / 3, 2 / 3])
@@ -273,7 +273,7 @@ def main():
     print(f"\nChosen for the app: {DISPLAY_NAMES[winner]}")
     print(MODEL_NOTES[winner])
 
-    cutoffs = _tier_cutoffs(winner, models[winner], test)
+    cutoffs = _tier_cutoffs(winner, models[winner], train)
     config.RISK_TIER_CUTOFFS = cutoffs
     print(f"Risk tiers (full next year): Low below {cutoffs['Low']:.1%}, "
           f"Medium below {cutoffs['Medium']:.1%}, High above that.")
