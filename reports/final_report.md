@@ -103,6 +103,10 @@ The lift chart (`reports/figures/lift.png`) splits 2024 into ten groups from low
 
 The calibration chart (`reports/figures/calibration.png`) plots the predicted percentage against the observed claim rate for the GLM and for LightGBM. Both stay close to the diagonal. A predicted 20% really happens about 20% of the time.
 
+### How much comes from time on cover?
+
+A model that uses only time on cover sorts the 2024 policies with an AUC of 0.603. The full model, which also sees the driver, the car, and the coverage, reaches 0.692. On the 82,000 policies that stayed in force the whole year, time on cover is the same for everyone, and the AUC is 0.633, with a 95% interval from 0.628 to 0.637. The gap between the exposure-only AUC of 0.603 and that full-year AUC of 0.633 is what the driver, car, and coverage facts add. On the 62,694 customers who were not in the 2022–2023 book, the same model scores 0.703.
+
 ## 8. What LightGBM uses
 
 LightGBM adds hundreds of small trees. Each new tree corrects the policies the earlier trees scored too high or too low. That is why it can follow a bend, such as "young drivers claim more, and the gap shrinks after 35," which a single straight line handles poorly.
