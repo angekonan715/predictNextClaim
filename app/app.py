@@ -60,11 +60,11 @@ def show_chart(fig) -> None:
 def comparison_table(frame: pd.DataFrame) -> None:
     """A plain table that fits the page. No sideways scrollbar."""
     labels = {
-        "AUC": "Sorting score",
-        "Gini": "Gini",
-        "Brier": "Brier",
-        "calibration_gap": "Calibration gap",
-        "mean_predicted": "Predicted chance",
+        "AUC": "Sorting score<br><span class='term'>AUC</span>",
+        "Gini": "Gini<br><span class='term'>Normalized Gini</span>",
+        "Brier": "Brier<br><span class='term'>Brier score</span>",
+        "calibration_gap": "Calibration gap<br><span class='term'>Binned calibration error</span>",
+        "mean_predicted": "Predicted chance<br><span class='term'>Mean predicted probability</span>",
     }
     shown = frame.rename(columns=labels).round(3)
     header = "".join(f"<th>{name}</th>" for name in ["Model", *shown.columns])
@@ -414,6 +414,7 @@ st.markdown(
       line-height: 1.5;
     }}
     .board,
+    .st-key-metrics_page,
     .st-key-models_page,
     .st-key-chosen_page,
     .st-key-versus_page,
@@ -604,6 +605,15 @@ st.markdown(
     .fit-table th {{
       color: {MUTED};
       font-weight: 650;
+      white-space: normal;
+    }}
+    .term {{
+      display: block;
+      margin-top: 0.12rem;
+      color: {NAVY};
+      font-size: 0.75rem;
+      font-weight: 650;
+      letter-spacing: 0.01em;
     }}
     .fit-table th:first-child, .fit-table td:first-child {{
       text-align: left;
@@ -862,8 +872,8 @@ scores = pd.read_csv(comparison_file, index_col=0) if comparison_file.exists() e
 
 with st.container(key="deck"):
     (
-        overview, data, dictionary, prep, heat, rates, compare, choice, versus, settings, drivers, estimate,
-    ) = st.columns(12, gap="small")
+        overview, data, dictionary, prep, heat, rates, metrics, compare, choice, versus, settings, drivers, estimate,
+    ) = st.columns(13, gap="small")
 
     with overview:
         auc = gap = chance = "—"
@@ -975,10 +985,35 @@ with st.container(key="deck"):
                 "Brand is the remaining field. The rate runs from 15 per 100 years for DAEWOO to 27 for BMW."
             )
 
+    with metrics:
+        with st.container(key="metrics_page"):
+            st.markdown(
+                """
+                <div class="board">
+                  <header class="board-head">
+                    <p class="kicker"><span>07</span> The scores</p>
+                    <h2>What the five numbers mean</h2>
+                    <p>Every model is scored on the 2024 policies it did not see. These five numbers are the whole comparison.</p>
+                  </header>
+                  <table class="fit-table dict">
+                    <thead><tr><th>Metric</th><th>What it measures</th><th>Why it is used</th></tr></thead>
+                    <tbody>
+                      <tr><td>Sorting score<span class="term">AUC</span></td><td>Puts drivers who claimed above drivers who did not. 0.50 is a coin flip. 1 is perfect.</td><td>This is the main score. The highest score on 2024 wins, unless a simpler model is within 0.005.</td></tr>
+                      <tr><td>Gini<span class="term">Normalized Gini</span></td><td>The same ranking, written as 2 × sorting score − 1. A coin flip is 0. Perfect is 1.</td><td>Insurers usually report ranking this way, so the result can be read next to other insurance work.</td></tr>
+                      <tr><td>Brier<span class="term">Brier score</span></td><td>The average squared gap between each predicted chance and the yes-or-no outcome.</td><td>A confident wrong percentage is punished more than a cautious one. Smaller is better.</td></tr>
+                      <tr><td>Calibration gap<span class="term">Binned calibration error</span></td><td>How far the predicted percentages sit from the claim rates that actually happened.</td><td>A predicted 20% should happen about 20% of the time. Smaller is better. This is the tie-break.</td></tr>
+                      <tr><td>Predicted chance<span class="term">Mean predicted probability</span></td><td>The average probability the model gives on the 2024 policies.</td><td>It should sit near the 15% of those policies that claimed, so the model is not too high or too low.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
     with compare:
         with st.container(key="models_page"):
             slide_heading(
-                "07",
+                "08",
                 "Models",
                 "How the six models compared",
                 "Same training rows, same 2024 check. The highlighted row is the model in this app.",
@@ -989,7 +1024,7 @@ with st.container(key="deck"):
     with estimate:
         with st.container(key="estimate_page"):
             slide_heading(
-                "12",
+                "13",
                 "Estimate",
                 "One full policy year",
                 "Facts known on day one. Time on cover is fixed at 1.",
@@ -999,7 +1034,7 @@ with st.container(key="deck"):
                 with st.form("driver_info"):
                     a, b, c = st.columns(3)
                     with a:
-                        driver_age = st.slider("Driver age", 16, 90, 47)
+                        driver_age = st.slider("Driver age", 18, 90, 47)
                     with b:
                         years_licensed = st.slider("Years with a licence", 0, 60, 20)
                     with c:
@@ -1081,7 +1116,7 @@ with st.container(key="deck"):
                 """
                 <div class="board">
                   <header class="board-head">
-                    <p class="kicker"><span>08</span> The choice</p>
+                    <p class="kicker"><span>09</span> The choice</p>
                     <h2>Why LightGBM</h2>
                     <p>Highest 2024 sorting score, unless a simpler model is within 0.005 and its calibration gap is within 0.002.</p>
                   </header>
@@ -1106,7 +1141,7 @@ with st.container(key="deck"):
                 """
                 <div class="board">
                   <header class="board-head">
-                    <p class="kicker"><span>09</span> Two boosted models</p>
+                    <p class="kicker"><span>10</span> Two boosted models</p>
                     <h2>LightGBM and XGBoost</h2>
                     <p>Both add trees in sequence. Each new tree corrects policies the earlier trees scored too high or too low.</p>
                   </header>
@@ -1131,7 +1166,7 @@ with st.container(key="deck"):
                 """
                 <div class="board">
                   <header class="board-head">
-                    <p class="kicker"><span>10</span> The chosen settings</p>
+                    <p class="kicker"><span>11</span> The chosen settings</p>
                     <h2>LightGBM parameters</h2>
                     <p>No class weights. Training ran for all 300 trees.</p>
                   </header>
@@ -1206,7 +1241,7 @@ with st.container(key="deck"):
     with drivers:
         with st.container(key="drivers_page"):
             slide_heading(
-                "11",
+                "12",
                 "Drivers of the score",
                 "Share of splits",
                 "Time on cover leads because a partial year has less time to claim. The estimate fixes it at 1.",
@@ -1223,4 +1258,4 @@ with st.container(key="deck"):
             fig.tight_layout()
             show_chart(fig)
 
-deck_controls(11 if submitted else None)
+deck_controls(12 if submitted else None)

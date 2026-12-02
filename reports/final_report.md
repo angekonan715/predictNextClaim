@@ -50,7 +50,7 @@ Two adjustments are learned on 2022–2023 only, then applied to 2024, so the te
 
 No new calculated columns were added. The ages are already in the file. The data dictionary calls `age_driving_licence` the calendar year the licence was issued, but the values run from 0 to 80 with a median of 20, so the project treats them as years the person has held a licence.
 
-The file's youngest driver is 18. The app slider starts at 16 so a 16- or 17-year-old can be typed in, but no such driver is in the training file. A score for age 16 is an extrapolation.
+The file's youngest driver is 18, and the app slider starts at 18.
 
 ## 5. What the claim rates show
 
@@ -144,7 +144,7 @@ Other columns can still carry a social pattern. Past claims and payment schedule
 
 The Streamlit app asks for the day-one facts and returns a full-year probability and a Low, Medium, or High label. Low, Medium, and High are the lower, middle, and upper third of 2022–2023 full-year scores. The cutoffs are about 14.2% and 20.0%.
 
-A sample driver (age 47, 20 years licensed, a 24-year-old Renault worth 25,000, combined cover) scores about 14.4%, Medium. The same inputs at age 16 score about 17.1%, still Medium. Age 16 is allowed on the form. It is not in the training file.
+A sample driver (age 47, 20 years licensed, a 24-year-old Renault worth 25,000, combined cover) scores about 14.4%, Medium.
 
 The last thing on the page is the gain chart: time on cover, then coverage, then vehicle value.
 
@@ -156,6 +156,6 @@ Live app: https://angekonan715-predictnextclaim-appapp-vz9rsh.streamlit.app/
 - The test is one insurer and one country, for three years. A different market can have a different rate.
 - Associations are not causes. Quarterly payment goes with more claims. The chart does not say the payment plan creates the claims.
 - Broader coverage goes with more claims partly because that coverage pays for more kinds of damage.
-- Age 16 and 17 can be entered in the app, and the file has no such driver.
+- The file has no driver under 18, and the app slider starts at 18.
 - There is no gender field, so a fairness gap by gender cannot be measured.
 - The model was not tuned by searching settings on 2024. A search inside 2022–2023 might move the AUC by a small amount. It would not change the decision to keep a model whose percentages match the observed rate.
