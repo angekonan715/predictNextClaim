@@ -102,7 +102,8 @@ bullets(slide, [
 # 4. Rules
 slide = new_slide("What the model is allowed to see")
 bullets(slide, [
-    "Kept: facts known on day one. Driver, car, coverage, place, and time on cover.",
+    "Kept: facts known on day one. The driver, the car, the coverage, and where the car is driven.",
+    "The model also uses time on cover so it learns fairly from partial years; the app always assumes a full year.",
     "Left out: claim counts and claim costs. Those are the answer.",
     "Left out: whether the policy was later cancelled. A cancellation can follow a claim.",
     "Left out: the premium. That would mostly copy the insurer's current price.",

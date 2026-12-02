@@ -30,9 +30,9 @@ The rate in the charts is not a simple average of that 0/1 flag. It is claims di
 
 ## 4. What the model is allowed to see
 
-A column is used only if the insurer would already know it on the first day of that policy year.
+A column is used only if the insurer would already know it on the first day of that policy year: the driver, the car, the coverage, and where the car is driven. The model also uses time on cover so it learns fairly from partial years; the app always assumes a full year.
 
-Kept: driver age, years with a licence, vehicle age, vehicle value, weight per horsepower, fuel, brand, coverage, new versus existing policy, payment schedule, past-claims record, and town versus country. Time on cover is included so a partial year is not treated as a full year. Seats and home area were tried and then left out. Each was 0.6% of the splits, and the claim rate barely moved.
+Kept: driver age, years with a licence, vehicle age, vehicle value, weight per horsepower, fuel, brand, coverage, new versus existing policy, payment schedule, past-claims record, and town versus country. Seats and home area were tried and then left out. Each was 0.6% of the splits, and the claim rate barely moved.
 
 Left out:
 
